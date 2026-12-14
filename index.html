@@ -1,81 +1,122 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Agriculture Investment Pvt. Ltd.</title> <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    line-height: 1.6;
-    background-color: #f4faf4;
-    color: #333;
-  }
-  h1 {
-    color: #2e7d32;
-    text-align: center;
-  }
-  h2 {
-    color: #388e3c;
-    border-bottom: 2px solid #a5d6a7;
-    padding-bottom: 5px;
-  }.hero {
-  background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 70%), url("img.png") center/cover;
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  border-radius: 12px;
-  margin-bottom: 30px;
-  padding: 0 40px;
-}
-.hero-text {
-  max-width: 480px;
-}
-.hero h1 {
-  color: white;
-  font-size: 2.6rem;
-  text-align: left;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
-  margin: 0 0 10px;
-}
-.hero p {
-  color: #e8f5e9;
-  font-size: 1.2rem;
-  margin: 0;
-}
-</style>
-  </head>
-  <body>
-   <header class="hero">
-  <div class="hero-text">
-    <h1>Agriculture Investment Pvt. Ltd.</h1>
-    <p>Sustainable agriculture for smallholder farmers</p>
+<html lang="en">
+<head>
+  <title>Agriculture Investment Pvt. Ltd.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root { --green: #2e7d32; --mid: #388e3c; --soft: #a5d6a7; --bg: #f4faf4; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.6; background: var(--bg); color: #333; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+    /* Banner */
+    .hero { position: relative; min-height: 75vh; display: flex; align-items: center; border-radius: 14px; overflow: hidden; padding: 0 40px; margin-bottom: 30px; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: url("img.png") center/cover; animation: zoom 18s ease-in-out infinite alternate; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 70%); }
+    .hero-text { position: relative; z-index: 1; max-width: 500px; }
+    .hero h1 { color: #fff; font-size: 2.6rem; margin: 0 0 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.6); animation: fadeUp 1s ease both; }
+    .hero p { color: #e8f5e9; font-size: 1.2rem; margin: 0 0 20px; animation: fadeUp 1s 0.3s ease both; }
+    .btn { display: inline-block; background: var(--green); color: #fff; padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: transform 0.3s, background 0.3s; }
+    .btn:hover { background: #1b5e20; transform: translateY(-3px); }
+    .hero .btn { animation: fadeUp 1s 0.6s ease both; }
+
+    @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+    /* Scroll reveal */
+    .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; transition-delay: var(--d, 0s); }
+    .js .reveal.show { opacity: 1; transform: none; }
+
+    h2 { color: var(--mid); border-bottom: 2px solid var(--soft); padding-bottom: 5px; margin-top: 40px; }
+
+    /* Objective cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid var(--soft); }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .card span { display: block; color: var(--green); font-size: 1.8rem; font-weight: bold; }
+
+    /* Contact */
+    .contact { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; border-radius: 14px; padding: 40px 30px; margin-top: 50px; text-align: center; }
+    .contact h2 { color: #fff; border: none; margin: 0 0 8px; }
+    .contact > p { color: #c8e6c9; margin: 0 0 25px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 25px; }
+    .contact-card { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 20px; transition: transform 0.3s, background 0.3s; }
+    .contact-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.2); }
+    .contact-card .icon { font-size: 2rem; }
+    .contact-card h3 { margin: 8px 0 4px; }
+    .contact-card p { margin: 0; word-break: break-word; }
+    .contact .btn { background: #fff; color: var(--green); margin: 5px; }
+    .contact .btn:hover { background: #e8f5e9; }
+
+    footer { text-align: center; color: #777; padding: 25px 0 10px; font-size: 0.9rem; }
+
+    @media (max-width: 600px) { .hero { padding: 0 20px; } .hero h1 { font-size: 2rem; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Agriculture Investment Pvt. Ltd.</h1>
+        <p>Sustainable agriculture for smallholder farmers</p>
+        <a class="btn" href="#contact">Contact Us</a>
+      </div>
+    </header>
+
+    <section class="reveal">
+      <h2>1. Company Introduction</h2>
+      <p>The development of human civilization is deeply rooted in agriculture. Agriculture plays a vital role in human life, food security, employment and economic development. The food we consume every day is a result of farmer's hard work and dedication.</p>
+      <p>The company identifies itself as Nepal's first company to produce organic fertilizer from Digested Sewage Sludge. AIPL gives priority to producing solid organic fertilizers from locally available organic materials and developing liquid microbial biofertilizers through laboratory-based production processes.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>2. Our Vision</h2>
+      <p>To develop agriculture as a respected, modern, organized and economically rewarding profession while connecting smallholder farmers with sustainable agricultural practices.</p>
+    </section>
+
+    <section>
+      <h2 class="reveal">3. Our Objectives</h2>
+      <div class="cards">
+        <div class="card reveal" style="--d:0s"><span>01</span>Encourage smallholder farmers and economically disadvantaged households to participate in agriculture.</div>
+        <div class="card reveal" style="--d:0.1s"><span>02</span>Produce solid organic fertilizers from indigenous organic resources and liquid biofertilizers through laboratory-based processes.</div>
+        <div class="card reveal" style="--d:0.2s"><span>03</span>Convert suitable Digested Sewage Sludge into organic fertilizer through appropriate treatment and quality testing.</div>
+        <div class="card reveal" style="--d:0.1s"><span>04</span>Educate farmers about biological fertilizers and encourage organic farming.</div>
+        <div class="card reveal" style="--d:0.2s"><span>05</span>Provide soil testing and guidance on crops suited to local soil and climate conditions.</div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>4. ARSD — Agriculture Revitalizing Sustainable Development</h2>
+      <p>ARSD is AIPL's nationwide agricultural development campaign designed particularly for smallholder and economically disadvantaged farmers.</p>
+      <p>Its purpose is to connect farmers with organic agriculture, soil testing, modern technology, practical training, processing and market opportunities.</p>
+    </section>
+
+    <section class="contact reveal" id="contact">
+      <h2>Contact Us</h2>
+      <p>Questions about our products, soil testing or training? Get in touch.</p>
+      <div class="contact-grid">
+        <div class="contact-card"><div class="icon">📞</div><h3>Phone</h3><p>+977-98XXXXXXXX</p></div>
+        <div class="contact-card"><div class="icon">✉️</div><h3>Email</h3><p>info@yourcompany.com</p></div>
+        <div class="contact-card"><div class="icon">📍</div><h3>Location</h3><p>Kathmandu, Nepal</p></div>
+      </div>
+      <a class="btn" href="mailto:info@yourcompany.com">Send Email</a>
+      <a class="btn" href="https://wa.me/97798XXXXXXXX">WhatsApp</a>
+    </section>
+
+    <footer>© 2026 Agriculture Investment Pvt. Ltd. All rights reserved.</footer>
   </div>
-</header>
 
-    <h2>1. Company Introduction</h2>
-    <p>The development of human civilization is deeply rooted in agriculture. Agriculture plays a vital role in human life, food security, employment and economic development. The food we consume every day is a result of farmer's hard work and dedication.</p>
-    <p>The company identifies itself as Nepal's first company to produce organic fertilizer from Digested Sewage Sludge. AIPL gives priority to producing solid organic fertilizers from locally available organic materials and developing liquid microbial biofertilizers through laboratory-based production processes.</p>
-
-    <h2>2. Our Vision</h2>
-    <p>To develop agriculture as a respected, modern, organized and economically rewarding profession while connecting smallholder farmers with sustainable agricultural practices.</p>
-
-    <h2>3. Our Objectives</h2>
-    <ul>
-      <li>Encourage smallholder farmers and economically disadvantaged households to participate in agriculture.</li>
-      <li>Produce solid organic fertilizers from indigenous organic resources and liquid biofertilizers through laboratory-based processes.</li>
-      <li>Convert suitable Digested Sewage Sludge into organic fertilizer through appropriate treatment and quality testing.</li>
-      <li>Educate farmers about biological fertilizers and encourage organic farming.</li>
-      <li>Provide soil testing and guidance on crops suited to local soil and climate conditions.</li>
-    </ul>
-
-    <h2>4. ARSD — Agriculture Revitalizing Sustainable Development</h2>
-    <p>ARSD is AIPL's nationwide agricultural development campaign designed particularly for smallholder and economically disadvantaged farmers.</p>
-    <p>Its purpose is to connect farmers with organic agriculture, soil testing, modern technology, practical training, processing and market opportunities.</p>
- <h2>5. Contact Us</h2>
-<p>Phone: +977 976-2657186</p>
-<p>Email: info@yourcompany.com</p>
-<p>Address: Kathmandu, Nepal</p>
-  </body>
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
 </html>
